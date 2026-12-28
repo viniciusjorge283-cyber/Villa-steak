@@ -513,7 +513,7 @@ function orderPushPayload(order, reminder) {
  * (~15 min), parando ao aceitar/cancelar. O contador e o último envio ficam
  * no estado (sobrevive a restart do Render); pedidos com mais de 25 min não
  * entram no lembrete, pra não apitar pedido velho esquecido. */
-const PUSH_REMINDER = { intervalMs: 45000, checkMs: 15000, max: 20, maxAgeMs: 25 * 60 * 1000 };
+const PUSH_REMINDER = { intervalMs: 45000, checkMs: 15000, max: 0, maxAgeMs: 25 * 60 * 1000 }; // repetição desligada a pedido do Jorge
 let pushReminderTimer = null;
 let pushReminderRunning = false;
 async function checkPushReminders() {
